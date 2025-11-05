@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta presentación - Trabajo de clase</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; text-align: center; }
+        h1 { color: #333; }
+        .question { background: #ffffff; padding: 20px; border-radius: 8px; margin-bottom: 25px;
+                    box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
+        button { font-size: 20px; padding: 10px 25px; margin: 10px; border: none; cursor: pointer;
+                 border-radius: 6px; transition: transform 0.2s; }
+        .yes { background: #28a745; color: #fff; }
+        .no { background: #dc3545; color: #fff; }
+        button:hover { transform: scale(1.1); }
+        .thanks { font-size: 18px; color: #007bff; font-weight: bold; display: none; margin-top: 10px; }
+    </style>
+    <script>
+        function respond(id, answer) {
+            localStorage.setItem(id, answer);
+            document.getElementById("msg-" + id).style.display = "block";
+        }
+    </script>
+</head>
+<body>
+    <h1>Encuesta de Presentación</h1>
+
+    <div class="question">
+        <p>1️⃣ ¿Creéis en lo primero que os sale en las redes sociales?</p>
+        <button class="yes" onclick="respond('p1','si')">Sí</button>
+        <button class="no" onclick="respond('p1','no')">No</button>
+        <div class="thanks" id="msg-p1">✅ ¡Gracias por responder!</div>
+    </div>
+
+    <div class="question">
+        <p>2️⃣ ¿Podrías identificar un pseudomedio?</p>
+        <button class="yes" onclick="respond('p2','si')">Sí</button>
+        <button class="no" onclick="respond('p2','no')">No</button>
+        <div class="thanks" id="msg-p2">✅ ¡Gracias por responder!</div>
+    </div>
+
+    <div class="question">
+        <p>3️⃣ ¿Qué es más común: la información o la manipulación?</p>
+        <button class="yes" onclick="respond('p3','info')">Información</button>
+        <button class="no" onclick="respond('p3','manip')">Manipulación</button>
+        <div class="thanks" id="msg-p3">✅ ¡Gracias por responder!</div>
+    </div>
+
+</body>
+</html>
